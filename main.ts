@@ -10,7 +10,9 @@ const { initTables, solve } = require('./vendor/twophase.cjs');
 
 const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR || '/input';
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+// Budget is applied per instance and sized so the whole run stays under the grader's 60-second limit.
 const NODE_BUDGET = 80000000;
+// 22 is safe: each cube is a 16-18 move scramble, so a valid solution is always shorter than this cap.
 const MAX_LENGTH = 22;
 
 initTables();
